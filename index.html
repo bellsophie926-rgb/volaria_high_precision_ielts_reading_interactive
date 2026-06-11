@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Volaria IELTS Reading 8+ High-Precision Interactive Practice</title>
+<style>
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --ink:#151923;
+  --muted:#667085;
+  --line:#d9dde8;
+  --blue:#2f5bea;
+  --blue2:#1f46c7;
+  --green:#0f8a4b;
+  --red:#c93434;
+  --amber:#a86600;
+  --soft-blue:#eef3ff;
+  --soft-green:#ecfdf3;
+  --soft-red:#fff1f1;
+  --soft-amber:#fff7e6;
+  --shadow:0 8px 24px rgba(18, 29, 52, .08);
+}
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; font-family:Inter, Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg);}
+body{overflow:hidden;}
+.topbar{height:64px; background:#111827; color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 22px; box-shadow:var(--shadow);}
+.brand{display:flex; gap:12px; align-items:center; font-weight:800; letter-spacing:.2px;}
+.badge{background:#243b82; color:#fff; padding:6px 10px; border-radius:999px; font-size:13px;}
+.top-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.btn{border:1px solid var(--line); background:#fff; color:var(--ink); padding:9px 12px; border-radius:10px; cursor:pointer; font-weight:700; transition:.15s;}
+.btn:hover{transform:translateY(-1px); box-shadow:0 5px 14px rgba(0,0,0,.08)}
+.btn.primary{background:var(--blue); color:#fff; border-color:var(--blue)}
+.btn.dark{background:#1f2937; color:#fff; border-color:#374151}
+.btn.ghost{background:#f8f9fc; color:#1f3b88; border-color:#e5e9f6}
+.btn.small{padding:6px 9px; font-size:13px;}
+.layout{height:calc(100vh - 64px); display:grid; grid-template-columns: 50% 50%; gap:0;}
+.left,.right{height:100%; overflow:auto;}
+.left{background:#fbfcff; border-right:2px solid #cfd6e6;}
+.right{background:#fff;}
+.pane-head{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px;}
+.tabs{display:flex; gap:8px; flex-wrap:wrap;}
+.tab{border:1px solid var(--line); background:#fff; padding:8px 12px; border-radius:999px; cursor:pointer; font-weight:800; color:#344054;}
+.tab.active{background:var(--blue); border-color:var(--blue); color:#fff;}
+.passage-wrap{padding:22px 26px 80px; max-width:940px; margin:0 auto;}
+.passage-title{font-size:26px; font-weight:900; margin:8px 0 18px;}
+.passage p{font-size:18px; line-height:1.72; margin:0 0 19px; text-align:left;}
+.instructions{background:var(--soft-blue); border:1px solid #cbd8ff; border-radius:14px; padding:14px 16px; margin:14px 0 20px; color:#26345d;}
+.instructions h3{margin:0 0 8px; font-size:17px;}
+.instructions ol{margin:8px 0 0 22px; padding:0;}
+.instructions li{margin:4px 0;}
+.annotation-bar{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+.color-dot{width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer;}
+.color-dot.yellow{background:#fff3a3}.color-dot.green{background:#b8f7cf}.color-dot.blue{background:#cde1ff}.color-dot.pink{background:#ffd1e1}
+mark.user-highlight{border-radius:4px; padding:1px 2px; cursor:pointer;}
+mark.note-highlight{outline:2px dotted #7c3aed;}
+.note-popup{position:fixed; z-index:999; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:12px; width:280px; display:none;}
+.note-popup textarea{width:100%; height:82px; border:1px solid var(--line); border-radius:10px; padding:8px; font-family:inherit;}
+.question-wrap{padding:18px 22px 90px; max-width:920px; margin:0 auto;}
+.qnav{display:flex; gap:6px; flex-wrap:wrap;}
+.qnum{width:34px; height:34px; border:1px solid var(--line); border-radius:9px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:#fff; font-weight:800; font-size:13px;}
+.qnum.active{background:#111827; color:#fff; border-color:#111827}.qnum.correct{background:#ecfdf3; color:var(--green); border-color:#98d9b5}.qnum.wrong{background:#fff1f1; color:var(--red); border-color:#f2aaaa}
+.section-title{font-size:22px; font-weight:900; margin:24px 0 10px; padding-bottom:8px; border-bottom:2px solid #eef1f7;}
+.card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; margin:16px 0; box-shadow:0 3px 12px rgba(16,24,40,.05); scroll-margin-top:86px;}
+.card-head{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+.pill{background:#111827; color:#fff; border-radius:999px; padding:7px 10px; font-weight:900; min-width:44px; text-align:center;}
+.type{color:var(--muted); font-weight:800; letter-spacing:.5px; text-transform:uppercase; font-size:13px;}
+.qtext{font-size:19px; line-height:1.48; margin:10px 0 14px;}
+.blank{font-weight:900; border-bottom:3px solid #111827; padding:0 28px;}
+.answer-input{width:100%; max-width:520px; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:18px; margin:6px 0 12px;}
+.options{display:grid; gap:10px; margin:10px 0 14px;}
+.option{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:12px; cursor:pointer; background:#fbfcff;}
+.option:hover{border-color:#9eb5ff; background:#f3f6ff}.option input{margin-top:4px; transform:scale(1.1)}
+.strategy-box{background:#f8fafc; border:1px dashed #c7d0e2; border-radius:14px; padding:12px; margin:8px 0 14px;}
+.strategy-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.strategy-grid label{font-size:13px; color:var(--muted); font-weight:800; display:block; margin-bottom:4px;}
+.strategy-grid input{width:100%; border:1px solid var(--line); border-radius:10px; padding:9px; font-size:15px;}
+.feedback{display:none; margin-top:13px; border-radius:14px; padding:14px 16px; line-height:1.5; font-size:16px;}
+.feedback.correct{display:block; background:var(--soft-green); border:1px solid #9de0ba; color:#063f25;}
+.feedback.wrong{display:block; background:var(--soft-red); border:1px solid #f0b0b0; color:#5d1111;}
+.feedback.neutral{display:block; background:var(--soft-amber); border:1px solid #ffd084; color:#5d3a00;}
+.feedback b{font-weight:900}.explanation{margin-top:8px;}
+.controls{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+.summary-panel{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; margin:12px 0 18px;}
+.summary-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+.stat{background:#f8fafc; border:1px solid #e7ebf3; border-radius:12px; padding:12px; text-align:center;}
+.stat .num{font-size:24px; font-weight:900}.stat .label{color:var(--muted); font-size:12px; font-weight:800; text-transform:uppercase;}
+.modal{position:fixed; inset:0; background:rgba(17,24,39,.54); z-index:1000; display:none; align-items:center; justify-content:center; padding:24px;}
+.modal-content{background:#fff; width:min(900px,96vw); max-height:84vh; overflow:auto; border-radius:18px; padding:22px; box-shadow:var(--shadow);}
+.modal h2{margin-top:0}.answer-key-table{width:100%; border-collapse:collapse; font-size:15px}.answer-key-table th,.answer-key-table td{border:1px solid var(--line); padding:8px; vertical-align:top}.answer-key-table th{background:#f3f6ff}
+.hidden{display:none!important;}
+@media (max-width: 900px){body{overflow:auto}.layout{display:block; height:auto}.left,.right{height:auto; max-height:none}.left{border-right:0; border-bottom:2px solid #cfd6e6}.strategy-grid{grid-template-columns:1fr}.summary-grid{grid-template-columns:repeat(2,1fr)}.topbar{height:auto; min-height:64px; align-items:flex-start; padding:14px; flex-direction:column}.layout{height:auto}.passage p{font-size:16px}.qtext{font-size:17px}}
+@media print{body{overflow:auto}.topbar,.pane-head,.qnav,.controls,.strategy-box,.annotation-bar{display:none!important}.layout{display:block}.left,.right{height:auto; overflow:visible; border:0}.card{break-inside:avoid; box-shadow:none}.feedback{display:block!important}}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="badge">IELTS Reading 8+</span><span>Volaria High-Precision Interactive Practice</span></div>
+    <div class="top-actions">
+      <button class="btn dark" onclick="showInstructions()">How to Use</button>
+      <button class="btn dark" onclick="showKey()">Teacher Key</button>
+      <button class="btn primary" onclick="checkAllVisible()">Check Visible Passage</button>
+      <button class="btn" onclick="resetAll()">Reset</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="left">
+      <div class="pane-head">
+        <div class="tabs">
+          <button class="tab active" data-passagetab="1" onclick="switchPassage(1)">Passage 1</button>
+          <button class="tab" data-passagetab="2" onclick="switchPassage(2)">Passage 2</button>
+        </div>
+        <div class="annotation-bar">
+          <span class="type">Annotation</span>
+          <button class="btn small ghost" onclick="highlightSelection('yellow')">Highlight</button>
+          <button class="btn small ghost" onclick="highlightSelection('green')">Evidence</button>
+          <button class="btn small ghost" onclick="highlightSelection('blue')">Trap</button>
+          <button class="btn small ghost" onclick="addNoteToSelection()">Add Note</button>
+          <button class="btn small" onclick="clearHighlights()">Clear</button>
+        </div>
+      </div>
+      <div class="passage-wrap">
+        <div class="instructions">
+          <h3>High-Precision Rules</h3>
+          <ol>
+            <li><b>MC:</b> Stem first → 5-word summary → one option at a time → trap label → logic justification.</li>
+            <li><b>Completion:</b> Locate exact sentence → identify blank role → find sentence mirror → check grammar.</li>
+            <li><b>T/F/NG & Y/N/NG:</b> NO/FALSE requires explicit opposite evidence. No evidence = NOT GIVEN.</li>
+          </ol>
+        </div>
+        <article id="passage-1" class="passage" data-passage="1">
+          <div class="passage-title">Reading Passage 1: Reading Bones: The Limits of Ancient Diet Evidence</div>
+          <p>For a long time, archaeologists reconstructed ancient diets from the most durable remains: animal bones, charred seeds, cooking vessels and objects placed in graves. Such evidence was useful, but it produced a selective picture. Bones tend to overrepresent animals that were butchered in particular places, while plants that were eaten fresh or boiled into soft dishes often leave little trace. Grave goods can be even more misleading, since they may reflect ritual display rather than ordinary meals. The result was a version of ancient eating that was shaped as much by preservation as by behaviour.</p>
+          <p>Over the last few decades, new laboratory methods have greatly expanded what can be said about past foodways. One important source is dental calculus, the hardened plaque that forms on teeth during life and can survive for thousands of years after death. Under a microscope, calculus may contain starch grains, pollen, plant fibres and tiny mineral particles. These residues can show that a person encountered particular plants or processing environments. However, calculus is not a menu. It does not reveal exact quantities, and some particles may derive from inhaled dust, craft activity or later contamination. Its strength lies in providing direct traces of material that entered the mouth, not a complete list of everything consumed.</p>
+          <p>Stable isotope analysis offers a different kind of evidence. By measuring carbon and nitrogen ratios in bone collagen or tooth enamel, researchers can infer broad categories of food intake. Carbon values may help distinguish between plants using different photosynthetic pathways, while nitrogen values can indicate relative reliance on animal protein or marine resources. Isotopes are especially useful for identifying long-term dietary patterns rather than single meals. Their limitation is precision: they can suggest a diet rich in marine protein, for example, but they cannot usually identify the exact fish species eaten. They also average signals across months or years, which means seasonal hunger, short-term feasting or occasional famine foods may disappear into a general chemical profile.</p>
+          <p>Another widely used method examines lipid residues absorbed into ceramic walls. When pots are repeatedly used for cooking, fats can penetrate the fabric of the vessel and remain there long after the visible food has vanished. Chemical analysis can sometimes distinguish dairy fats from meat fats or identify plant oils. This has changed interpretations of early farming communities, especially where animal bones alone gave little indication of milk use. Yet pottery evidence must be interpreted cautiously. A pot may have been used for a specialised activity that was not typical of household diet. A vessel found in one house may not represent the whole settlement. Even when a residue is identified with confidence, it tells researchers more about vessel use than about the full range of foods eaten by individuals.</p>
+          <p>For this reason, many current studies rely on a multiproxy approach. Rather than treating one technique as decisive, researchers compare dental residues, isotopes, vessel lipids, plant remains, animal bones and settlement context. In one Neolithic settlement, for instance, charred seeds suggested little use of millet, but isotope values from later burials indicated that millet had become more important over time. Dental calculus then revealed that some individuals had encountered millet starch before the crop became common in storage remains. The combined evidence did not produce a single date for the adoption of millet. Instead, it suggested a gradual and uneven incorporation of the crop into local diets.</p>
+          <p>The interpretive difficulty becomes greater when archaeologists try to connect food with social identity. An adult buried with elaborate serving vessels may not have eaten differently from others in daily life. A child whose bones show early weaning may reflect family practice, maternal health, social status or environmental stress. Even apparently straightforward evidence can carry several possible meanings. In some cemeteries, high-status graves contain imported foods, but these may be funerary offerings designed to honour the dead rather than proof of daily consumption. The temptation is to turn every trace into a meal and every meal into a social rule. Careful interpretation resists that temptation.</p>
+          <p>There are also ethical and practical limits to what can be tested. Some analyses require destructive sampling, even if the amount removed is tiny. Communities with cultural connections to the dead may object to repeated testing, particularly when research questions are speculative rather than essential. Museums may restrict sampling from rare objects or human remains. As a result, the absence of a particular kind of evidence does not always mean the absence of a particular food practice; it may simply mean that the relevant sample could not be taken. Researchers therefore need to state not only what was found, but also what could not be investigated.</p>
+          <p>The most responsible dietary reconstructions distinguish between residue evidence and dietary inference. A starch grain, a lipid profile or an isotope value is a measurement. A claim about cuisine, farming strategy or social hierarchy is an interpretation built from that measurement and from comparison with other evidence. Laboratory techniques have made ancient diets more visible, but they have not removed judgement from archaeological explanation. The past does not return as a complete menu. It emerges as a set of probabilities, constraints and arguments.</p>
+        </article>
+        <article id="passage-2" class="passage hidden" data-passage="2">
+          <div class="passage-title">Reading Passage 2: Algorithmic Triage and the Human Decision-Maker</div>
+          <p>Algorithms are increasingly used in public services to rank applications, identify risk and allocate scarce public resources. They may help decide which families receive urgent housing inspections, which patients are contacted first, or which welfare claims require additional review. These systems are often presented as tools for efficiency, especially where agencies face growing demand and limited staff. Yet the central question is not simply whether machines will replace human officials. More often, algorithms reshape the conditions under which human judgement operates.</p>
+          <p>Consider a housing authority that receives thousands of repair requests each month. An algorithm might rank cases according to visible criteria such as the presence of children, disability, previous complaints and the reported severity of the fault. At first glance, this seems neutral: serious cases rise to the top. But the ranking depends on choices about which factors count, how much weight they receive and how missing information is treated. A leaking roof reported by a confident tenant with photographs may look more urgent than damp reported vaguely by someone with limited digital access. What appears to be technical ordering is also an administrative decision about evidence.</p>
+          <p>The problem is deeper when systems are trained on historical records. Past decisions are not simply facts about need; they are records of how institutions previously saw, ignored or categorised people. If an agency has historically responded faster to certain neighbourhoods, a model trained on response outcomes may learn patterns of administrative attention rather than patterns of underlying need. Proxy variables such as postcode, employment history or frequency of contact can quietly reproduce disadvantage, even when protected characteristics are excluded. Removing explicit categories does not necessarily remove their social shadow.</p>
+          <p>Supporters of algorithmic systems often point to transparency as a solution. If people know why a score was produced, they can challenge mistakes. In principle, this is important. In practice, explanation may be too abstract to be useful. A letter stating that a claim was flagged because of “inconsistent risk indicators” tells a person little about what evidence matters or how to correct it. Even a more detailed reason code may fail if the individual has no meaningful route to contest the decision. Transparency without appeal rights can become a description of power rather than a limit on it.</p>
+          <p>Human caseworkers do not disappear in such systems, but their discretion may change. A worker may still be allowed to override a risk score, but only after writing a justification that will be reviewed later. This can create automation pressure: the score becomes the safe administrative path, while deviation becomes a professional risk. On the other hand, human review can also prevent obvious errors. A caseworker may recognise that repeated missed appointments reflect a person’s unstable housing rather than deliberate non-compliance. The issue is therefore not whether humans or algorithms are better in the abstract, but how responsibility is distributed between them.</p>
+          <p>Child welfare systems illustrate the difficulty. A risk model may flag a family because previous reports have been made about the household. Such reports can be relevant; ignoring them entirely would be irresponsible. But reports are not pure measures of harm. Some communities are more heavily surveilled by schools, police, medical services and neighbours, which means their families may accumulate records more easily. A model that treats prior reports as straightforward evidence of danger may intensify scrutiny of already monitored groups. A model that ignores them may miss serious patterns. The challenge is to interpret records within social context rather than treating them as self-explanatory facts.</p>
+          <p>Auditing is another proposed safeguard. Agencies can test whether algorithmic outcomes differ by group, whether errors cluster in particular communities, and whether decisions are overturned on appeal. Such monitoring is essential, but it cannot by itself answer every normative question. Different fairness metrics may conflict: reducing average differences between groups may still leave severe individual errors, while correcting individual errors may not remove structural disparities. A statistical audit can reveal tensions, but it cannot decide which public values should take priority. That decision remains political and institutional.</p>
+          <p>A better approach treats algorithmic triage as part of a decision system rather than as a decision-maker. Agencies should define the purpose of the model, publish the kinds of evidence it uses, monitor outcomes after deployment, preserve human override and provide genuine appeal routes. Algorithms can help allocate attention where demand exceeds capacity. They can identify patterns that tired officials might miss. But they should not convert uncertainty into objectivity or allow institutions to hide judgement behind a score. Public administration has always involved difficult choices. Algorithms do not remove those choices; they reorganise where they occur and who can see them.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="pane-head">
+        <div class="tabs">
+          <button class="tab active" data-questiontab="1" onclick="switchPassage(1)">Questions 1–13</button>
+          <button class="tab" data-questiontab="2" onclick="switchPassage(2)">Questions 14–26</button>
+        </div>
+        <div class="qnav" id="qnav"></div>
+      </div>
+      <div class="question-wrap">
+        <div class="summary-panel">
+          <div class="summary-grid">
+            <div class="stat"><div class="num" id="answered-count">0</div><div class="label">Answered</div></div>
+            <div class="stat"><div class="num" id="correct-count">0</div><div class="label">Correct</div></div>
+            <div class="stat"><div class="num" id="wrong-count">0</div><div class="label">Wrong</div></div>
+            <div class="stat"><div class="num" id="accuracy">0%</div><div class="label">Accuracy</div></div>
+          </div>
+        </div>
+        <div id="questions-1" data-qpassage="1"></div>
+        <div id="questions-2" class="hidden" data-qpassage="2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-popup" id="notePopup">
+    <b>Annotation note</b>
+    <textarea id="noteText" placeholder="Add teacher note / trap label / evidence comment..."></textarea>
+    <div class="controls"><button class="btn small primary" onclick="saveNote()">Save Note</button><button class="btn small" onclick="closeNote()">Close</button></div>
+  </div>
+
+  <div class="modal" id="instructionModal">
+    <div class="modal-content">
+      <h2>How to Use This Interactive Worksheet</h2>
+      <p><b>Classroom mode:</b> The left panel keeps the passage visible while the right panel shows questions. This simulates the IELTS computer-delivered split-screen layout.</p>
+      <p><b>Annotation tool:</b> Select text in the passage, then click Highlight / Evidence / Trap / Add Note. Click a noted highlight to view or edit its note.</p>
+      <p><b>Immediate feedback:</b> Each question has a Check button. Feedback shows correct answer, evidence logic, trap label, and explanation.</p>
+      <p><b>Volaria focus:</b> Completion questions train sentence mirrors and answer-role checking. Y/N/NG questions train the boundary between NO and NOT GIVEN. MC questions force pre-option prediction and macro-logic justification.</p>
+      <button class="btn primary" onclick="closeModal('instructionModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="keyModal">
+    <div class="modal-content">
+      <h2>Teacher Answer Key</h2>
+      <div id="keyContent"></div>
+      <button class="btn primary" onclick="closeModal('keyModal')">Close</button>
+    </div>
+  </div>
+
+<script>
+const questions = [
+  {id:1, passage:1, type:'blank', prompt:'Earlier archaeologists often used bones, charred seeds, cooking vessels and ____.', answers:['grave goods'], explanation:'Evidence: “Grave goods can be even more misleading...” The blank asks for a type of early evidence related to objects placed in graves. Trap: copying “ordinary meals” would answer what grave goods may fail to represent, not the evidence type.', trap:'Answer-role checking / same-sentence paraphrase.'},
+  {id:2, passage:1, type:'blank', prompt:'Hardened plaque may preserve starch grains, pollen and ____.', answers:['plant fibres','plant fibers'], explanation:'Evidence: “calculus may contain starch grains, pollen, plant fibres and tiny mineral particles.” The note lists parallel residue types; the missing item is plant fibres.', trap:'List-completion precision.'},
+  {id:3, passage:1, type:'blank', prompt:'Dental calculus gives direct traces of material that entered the mouth, but not exact ____.', answers:['quantities'], explanation:'Evidence: “It does not reveal exact quantities...” The blank asks what calculus cannot reveal exactly.', trap:'Grammar mirror / answer-role checking.'},
+  {id:4, passage:1, type:'blank', prompt:'Isotope analysis is useful for showing long-term dietary patterns rather than ____.', answers:['single meals'], explanation:'Evidence: “Isotopes are especially useful for identifying long-term dietary patterns rather than single meals.” This is a direct sentence-structure mirror.', trap:'Sentence-structure mirror.'},
+  {id:5, passage:1, type:'blank', prompt:'Lipid residues are fats absorbed into ____.', answers:['ceramic walls'], explanation:'Evidence: “lipid residues absorbed into ceramic walls.” The blank asks where the fats are absorbed.', trap:'Exact answer role.'},
+  {id:6, passage:1, type:'blank', prompt:'Careful reconstructions separate residue evidence from ____.', answers:['dietary inference'], explanation:'Evidence: “distinguish between residue evidence and dietary inference.” The blank asks for the conceptual counterpart to residue evidence.', trap:'Abstract contrast completion.'},
+  {id:7, passage:1, type:'tfng', labels:['TRUE','FALSE','NOT GIVEN'], prompt:'Dental calculus can reveal the precise amount of each food a person ate.', answer:'FALSE', explanation:'Evidence: “It does not reveal exact quantities.” This directly contradicts the statement.', trap:'Opposite meaning.'},
+  {id:8, passage:1, type:'tfng', labels:['TRUE','FALSE','NOT GIVEN'], prompt:'Stable isotope analysis can sometimes help distinguish marine resources from other food sources.', answer:'TRUE', explanation:'Evidence: nitrogen values can indicate “relative reliance on animal protein or marine resources.” The statement is supported.', trap:'Paraphrase recognition.'},
+  {id:9, passage:1, type:'tfng', labels:['TRUE','FALSE','NOT GIVEN'], prompt:'Most archaeologists now consider lipid analysis more reliable than isotope analysis.', answer:'NOT GIVEN', explanation:'The passage describes different methods but does not state what most archaeologists believe or rank lipid analysis above isotope analysis. To answer FALSE, the passage would need to say the opposite; it does not.', trap:'Quantifier Trap / NG vs False.'},
+  {id:10, passage:1, type:'tfng', labels:['TRUE','FALSE','NOT GIVEN'], prompt:'Some potentially useful samples may not be tested because of ethical or institutional restrictions.', answer:'TRUE', explanation:'Evidence: communities may object to repeated testing and museums may restrict sampling. This supports the statement.', trap:'Paraphrase recognition.'},
+  {id:11, passage:1, type:'mc', prompt:'What is the writer’s main purpose in the second paragraph?', answer:'B', options:{A:'To prove that dental calculus is the most complete source of dietary evidence.',B:'To explain both the value and the limitations of dental calculus.',C:'To argue that contamination makes dental calculus useless.',D:'To compare dental calculus with pottery residues.'}, explanation:'Correct: B. The paragraph says calculus may preserve residues and provide direct traces, but it is “not a menu” and does not reveal exact quantities. A is too extreme; C overstates contamination; D is wrong focus.', trap:'Too extreme / wrong focus / partial truth.'},
+  {id:12, passage:1, type:'mc', prompt:'Why does the writer mention the Neolithic settlement where millet evidence varied?', answer:'C', options:{A:'To show that charred seeds are generally more accurate than isotope values.',B:'To prove that millet was adopted suddenly across all ancient communities.',C:'To illustrate how several types of evidence can produce a more complex chronology.',D:'To argue that dental calculus should replace all other forms of dietary analysis.'}, explanation:'Correct: C. The combined evidence did not produce a single date; it suggested gradual and uneven incorporation. The example supports multiproxy analysis.', trap:'Example-function trap / opposite meaning / too extreme.'},
+  {id:13, passage:1, type:'mc', prompt:'Which option best summarises the writer’s argument in the final paragraph?', answer:'D', options:{A:'Laboratory techniques have finally made ancient diets fully knowable.',B:'Archaeologists should avoid making interpretations from scientific measurements.',C:'Ancient diets are best understood by ignoring social and cultural evidence.',D:'Scientific traces improve dietary reconstruction, but interpretation remains necessary.'}, explanation:'Correct: D. Evidence: “Laboratory techniques have made ancient diets more visible, but they have not removed judgement...” It captures the macro-logic.', trap:'Macro-logic trap / too absolute / opposite meaning.'},
+
+  {id:14, passage:2, type:'mc', prompt:'What is the writer’s main point in the first paragraph?', answer:'B', options:{A:'Algorithms are likely to remove the need for public officials.',B:'Algorithms often change the setting in which human judgement is used.',C:'Public agencies mainly use algorithms because they distrust their staff.',D:'Machines are already better than humans at every public-service decision.'}, explanation:'Correct: B. Evidence: “algorithms reshape the conditions under which human judgement operates.” A and D are too extreme; C is unsupported.', trap:'Exact sentence paraphrase / too extreme / unsupported.'},
+  {id:15, passage:2, type:'mc', prompt:'Why does the writer describe the housing repair example?', answer:'C', options:{A:'To show that tenants with photographs always deserve priority.',B:'To prove that housing authorities should not use digital evidence.',C:'To demonstrate that technical ranking involves choices about evidence and priority.',D:'To argue that leaking roofs are more serious than damp in all cases.'}, explanation:'Correct: C. Evidence: ranking depends on choices about factors, weighting and missing information. The example shows that technical ordering contains administrative judgement.', trap:'Example-function / same-topic wrong claim / too absolute.'},
+  {id:16, passage:2, type:'mc', prompt:'Which option best summarises the third paragraph?', answer:'A', options:{A:'Historical data may encode previous institutional inequalities.',B:'Protected characteristics are always directly included in algorithmic models.',C:'Algorithms trained on historical records are more accurate than human officials.',D:'Administrative attention has no effect on the quality of public data.'}, explanation:'Correct: A. Evidence: past decisions record how institutions saw or ignored people, and proxy variables can reproduce disadvantage.', trap:'Macro-logic / opposite meaning / same topic wrong claim.'},
+  {id:17, passage:2, type:'mc', prompt:'Why does the writer discuss child welfare reports?', answer:'D', options:{A:'To show that previous reports should always determine risk scores.',B:'To argue that child welfare agencies should abandon all predictive tools.',C:'To prove that monitored communities are never at genuine risk.',D:'To illustrate that records may be both relevant and socially biased.'}, explanation:'Correct: D. Evidence: prior reports “can be relevant” but are “not pure measures of harm.” The example illustrates a balanced tension.', trap:'Balance trap / too extreme / opposite meaning.'},
+  {id:18, passage:2, type:'mc', prompt:'What is the writer’s view of statistical auditing?', answer:'B', options:{A:'It is unnecessary if an algorithm is technically advanced.',B:'It is useful, but cannot settle conflicts between public values.',C:'It is harmful because it always hides individual errors.',D:'It should replace appeal rights and human review.'}, explanation:'Correct: B. Evidence: monitoring is essential, but cannot by itself answer every normative question. Audits reveal tensions but cannot decide public values.', trap:'Author attitude / too extreme / opposite meaning.'},
+  {id:19, passage:2, type:'ynng', labels:['YES','NO','NOT GIVEN'], prompt:'Most citizens would rather have public-service decisions made by human caseworkers than by algorithms.', answer:'NOT GIVEN', explanation:'The passage discusses public-service systems, caseworkers and algorithms, but does not state what most citizens prefer. To answer NO, it would need to say most citizens prefer algorithms; it does not.', trap:'Quantifier Trap / preference NG.'},
+  {id:20, passage:2, type:'ynng', labels:['YES','NO','NOT GIVEN'], prompt:'An explanation of an algorithmic decision may be inadequate if the affected person cannot meaningfully challenge it.', answer:'YES', explanation:'Evidence: “Even a more detailed reason code may fail if the individual has no meaningful route to contest the decision.”', trap:'Paraphrase recognition.'},
+  {id:21, passage:2, type:'ynng', labels:['YES','NO','NOT GIVEN'], prompt:'Previous reports in child welfare should never be used in risk assessment.', answer:'NO', explanation:'Evidence: previous reports “can be relevant” and ignoring them entirely would be irresponsible. This contradicts “should never.”', trap:'Extreme wording / opposite meaning.'},
+  {id:22, passage:2, type:'ynng', labels:['YES','NO','NOT GIVEN'], prompt:'All fairness metrics define fairness in the same way.', answer:'NO', explanation:'Evidence: “Different fairness metrics may conflict...” This directly contradicts the statement.', trap:'Absolute quantifier trap.'},
+  {id:23, passage:2, type:'blank', prompt:'Algorithms are used to rank applications and allocate scarce ____.', answers:['public resources'], explanation:'Evidence: “allocate scarce public resources.” The blank asks what algorithms allocate, not what they rank.', trap:'Answer-role checking.'},
+  {id:24, passage:2, type:'blank', prompt:'Variables such as ____ may reproduce disadvantage even when protected characteristics are not directly used.', answers:['postcode'], explanation:'Evidence: “Proxy variables such as postcode, employment history or frequency of contact can quietly reproduce disadvantage...” Postcode is a valid example from the passage.', trap:'Same-sentence role.'},
+  {id:25, passage:2, type:'blank', prompt:'Human workers may experience ____ when following the algorithm becomes the safest administrative option.', answers:['automation pressure'], explanation:'Evidence: “This can create automation pressure: the score becomes the safe administrative path...” The blank asks for the pressure created by this situation.', trap:'Cause/result distinction.'},
+  {id:26, passage:2, type:'blank', prompt:'The writer argues that algorithms should not turn uncertainty into ____.', answers:['objectivity'], explanation:'Evidence: “they should not convert uncertainty into objectivity.” This is an exact abstract contrast.', trap:'Abstract contrast / sentence mirror.'}
+];
+
+let activePassage = 1;
+let results = {};
+let activeNoteEl = null;
+
+function normalize(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+
+function renderQuestions(){
+  const containers = {1:document.getElementById('questions-1'),2:document.getElementById('questions-2')};
+  containers[1].innerHTML = '<div class="section-title">Questions 1–13</div>';
+  containers[2].innerHTML = '<div class="section-title">Questions 14–26</div>';
+  questions.forEach(q=>{
+    const card = document.createElement('div');
+    card.className='card'; card.id='q'+q.id; card.dataset.qid=q.id;
+    let html = `<div class="card-head"><span class="pill">Q${q.id}</span><span class="type">${q.type==='blank'?'Completion':q.type==='mc'?'Multiple Choice':q.type.toUpperCase()}</span></div>`;
+    if(q.type==='mc'){
+      html += `<div class="strategy-box"><div class="strategy-grid"><div><label>Question type</label><input placeholder="e.g. example function / paragraph summary"></div><div><label>5-word paragraph summary</label><input placeholder="Write before reading options"></div></div></div>`;
+    }
+    html += `<div class="qtext">${escapeHtml(q.prompt).replace('____','<span class="blank"></span>')}</div>`;
+    if(q.type==='blank'){
+      html += `<input class="answer-input" id="ans-${q.id}" placeholder="Type answer here" oninput="markAnswered(${q.id})">`;
+    } else if(q.type==='mc'){
+      html += '<div class="options">' + Object.entries(q.options).map(([k,v])=>`<label class="option"><input type="radio" name="ans-${q.id}" value="${k}" onchange="markAnswered(${q.id})"><b>${k}.</b><span>${escapeHtml(v)}</span></label>`).join('') + '</div>';
+    } else {
+      html += '<div class="options">' + q.labels.map(v=>`<label class="option"><input type="radio" name="ans-${q.id}" value="${v}" onchange="markAnswered(${q.id})"><span>${v}</span></label>`).join('') + '</div>';
+    }
+    html += `<div class="controls"><button class="btn primary" onclick="checkQuestion(${q.id})">Check</button><button class="btn ghost" onclick="showExplanation(${q.id})">Show explanation</button></div><div class="feedback" id="fb-${q.id}"></div>`;
+    card.innerHTML = html;
+    containers[q.passage].appendChild(card);
+  });
+  renderQNav(); renderKey(); updateStats();
+}
+
+function renderQNav(){
+  const nav=document.getElementById('qnav'); nav.innerHTML='';
+  questions.filter(q=>q.passage===activePassage).forEach(q=>{
+    const b=document.createElement('div'); b.className='qnum'; b.id='nav-'+q.id; b.textContent=q.id; b.onclick=()=>document.getElementById('q'+q.id).scrollIntoView({behavior:'smooth',block:'start'});
+    nav.appendChild(b);
+  });
+  updateNavStates();
+}
+
+function getUserAnswer(q){
+  if(q.type==='blank') return document.getElementById('ans-'+q.id)?.value || '';
+  const checked=document.querySelector(`input[name="ans-${q.id}"]:checked`); return checked?checked.value:'';
+}
+function isCorrect(q, ans){
+  if(q.type==='blank') return q.answers.map(normalize).includes(normalize(ans));
+  return normalize(ans)===normalize(q.answer);
+}
+function correctAnswerText(q){return q.type==='blank'?q.answers[0]:q.answer;}
+function checkQuestion(id){
+  const q=questions.find(x=>x.id===id); const ans=getUserAnswer(q); const fb=document.getElementById('fb-'+id);
+  if(!ans){fb.className='feedback neutral'; fb.innerHTML='<b>No answer yet.</b> Enter or select an answer first.'; return;}
+  const ok=isCorrect(q, ans); results[id]=ok?'correct':'wrong';
+  fb.className='feedback '+(ok?'correct':'wrong');
+  fb.innerHTML = `${ok?'<b>Correct.</b>':'<b>Not quite.</b>'} Correct answer: <b>${escapeHtml(correctAnswerText(q))}</b><div class="explanation">${escapeHtml(q.explanation)}</div><div class="explanation"><b>Trap label:</b> ${escapeHtml(q.trap)}</div>`;
+  updateStats(); updateNavStates(); saveState();
+}
+function showExplanation(id){
+  const q=questions.find(x=>x.id===id); const fb=document.getElementById('fb-'+id);
+  fb.className='feedback neutral';
+  fb.innerHTML = `<b>Answer:</b> ${escapeHtml(correctAnswerText(q))}<div class="explanation">${escapeHtml(q.explanation)}</div><div class="explanation"><b>Trap label:</b> ${escapeHtml(q.trap)}</div>`;
+}
+function markAnswered(id){updateStats(); saveState();}
+function updateStats(){
+  const answered=questions.filter(q=>!!getUserAnswer(q)).length;
+  const correct=Object.values(results).filter(v=>v==='correct').length;
+  const wrong=Object.values(results).filter(v=>v==='wrong').length;
+  const checked=correct+wrong;
+  document.getElementById('answered-count').textContent=answered;
+  document.getElementById('correct-count').textContent=correct;
+  document.getElementById('wrong-count').textContent=wrong;
+  document.getElementById('accuracy').textContent=checked?Math.round(correct/checked*100)+'%':'0%';
+}
+function updateNavStates(){
+  questions.forEach(q=>{
+    const el=document.getElementById('nav-'+q.id); if(!el) return;
+    el.className='qnum';
+    if(results[q.id]==='correct') el.classList.add('correct');
+    if(results[q.id]==='wrong') el.classList.add('wrong');
+  });
+}
+function switchPassage(n){
+  activePassage=n;
+  document.querySelectorAll('[data-passagetab]').forEach(t=>t.classList.toggle('active', Number(t.dataset.passagetab)===n));
+  document.querySelectorAll('[data-questiontab]').forEach(t=>t.classList.toggle('active', Number(t.dataset.questiontab)===n));
+  document.getElementById('passage-1').classList.toggle('hidden', n!==1);
+  document.getElementById('passage-2').classList.toggle('hidden', n!==2);
+  document.getElementById('questions-1').classList.toggle('hidden', n!==1);
+  document.getElementById('questions-2').classList.toggle('hidden', n!==2);
+  renderQNav();
+}
+function checkAllVisible(){questions.filter(q=>q.passage===activePassage).forEach(q=>{if(getUserAnswer(q)) checkQuestion(q.id);});}
+function resetAll(){
+  if(!confirm('Reset all answers, feedback and highlights?')) return;
+  localStorage.removeItem('volaria-reading-state'); localStorage.removeItem('volaria-passage-html');
+  location.reload();
+}
+function saveState(){
+  const answers={}; questions.forEach(q=>answers[q.id]=getUserAnswer(q));
+  localStorage.setItem('volaria-reading-state', JSON.stringify({answers,results}));
+}
+function loadState(){
+  try{
+    const state=JSON.parse(localStorage.getItem('volaria-reading-state')||'{}');
+    if(state.answers){questions.forEach(q=>{
+      const val=state.answers[q.id]; if(!val) return;
+      if(q.type==='blank'){const el=document.getElementById('ans-'+q.id); if(el) el.value=val;}
+      else {const el=document.querySelector(`input[name="ans-${q.id}"][value="${CSS.escape(val)}"]`); if(el) el.checked=true;}
+    });}
+    if(state.results) results=state.results;
+  }catch(e){}
+  updateStats(); updateNavStates();
+}
+
+function highlightSelection(color){
+  const sel=window.getSelection(); if(!sel.rangeCount || sel.toString().trim()==='') return alert('Select passage text first.');
+  const range=sel.getRangeAt(0); const ancestor=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentElement;
+  if(!ancestor.closest('.passage')) return alert('Please select text inside the passage panel.');
+  const mark=document.createElement('mark'); mark.className='user-highlight'; mark.dataset.color=color;
+  const colors={yellow:'#fff3a3',green:'#b8f7cf',blue:'#cde1ff',pink:'#ffd1e1'}; mark.style.background=colors[color]||colors.yellow;
+  try{range.surroundContents(mark);}catch(e){
+    const content=range.extractContents(); mark.appendChild(content); range.insertNode(mark);
+  }
+  sel.removeAllRanges(); savePassageHtml();
+}
+function addNoteToSelection(){
+  highlightSelection('pink'); const marks=document.querySelectorAll('mark.user-highlight'); activeNoteEl=marks[marks.length-1];
+  if(activeNoteEl){activeNoteEl.classList.add('note-highlight'); openNote(activeNoteEl);}
+}
+document.addEventListener('click', e=>{const m=e.target.closest('mark.user-highlight'); if(m && m.dataset.note!==undefined){openNote(m, e.clientX, e.clientY);}});
+function openNote(el,x,y){activeNoteEl=el; const pop=document.getElementById('notePopup'); document.getElementById('noteText').value=el.dataset.note||''; pop.style.display='block'; pop.style.left=Math.min(x||window.innerWidth/2, window.innerWidth-300)+'px'; pop.style.top=Math.min(y||120, window.innerHeight-190)+'px';}
+function saveNote(){if(activeNoteEl){activeNoteEl.dataset.note=document.getElementById('noteText').value; activeNoteEl.title=activeNoteEl.dataset.note; activeNoteEl.classList.add('note-highlight'); savePassageHtml();} closeNote();}
+function closeNote(){document.getElementById('notePopup').style.display='none'; activeNoteEl=null;}
+function clearHighlights(){
+  if(!confirm('Clear all highlights and notes in the passages?')) return;
+  document.querySelectorAll('mark.user-highlight').forEach(m=>{const text=document.createTextNode(m.textContent); m.parentNode.replaceChild(text,m);});
+  savePassageHtml();
+}
+function savePassageHtml(){localStorage.setItem('volaria-passage-html', JSON.stringify({p1:document.getElementById('passage-1').innerHTML,p2:document.getElementById('passage-2').innerHTML}));}
+function loadPassageHtml(){try{const obj=JSON.parse(localStorage.getItem('volaria-passage-html')||'{}'); if(obj.p1)document.getElementById('passage-1').innerHTML=obj.p1; if(obj.p2)document.getElementById('passage-2').innerHTML=obj.p2;}catch(e){}}
+
+function showInstructions(){document.getElementById('instructionModal').style.display='flex';}
+function showKey(){document.getElementById('keyModal').style.display='flex';}
+function closeModal(id){document.getElementById(id).style.display='none';}
+function renderKey(){
+  const rows=questions.map(q=>`<tr><td>Q${q.id}</td><td>${escapeHtml(correctAnswerText(q))}</td><td>${escapeHtml(q.trap)}</td><td>${escapeHtml(q.explanation)}</td></tr>`).join('');
+  document.getElementById('keyContent').innerHTML=`<table class="answer-key-table"><thead><tr><th>Question</th><th>Answer</th><th>Trap Label</th><th>Explanation</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+renderQuestions(); loadPassageHtml(); loadState(); switchPassage(1);
+</script>
+</body>
+</html>
